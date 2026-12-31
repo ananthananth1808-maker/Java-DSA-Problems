@@ -1,0 +1,151 @@
+Sorting Alogirthm
+
+1.Selection Sort
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {1, 3, 45, 50, 76};
+ 
+        for (int i = 0; i < arr.length - 1; i++) {
+            int min = arr[i];
+            int ind = i;
+ 
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[j] <min) { // reverse order arr[j] >min
+                    min = arr[j];
+                    ind = j;
+                }
+            }
+ 
+            if (i != ind) {
+                int temp = arr[i];
+                arr[i] = arr[ind];
+                arr[ind] = temp;
+            }
+        }
+ 
+        System.out.println(Arrays.toString(arr));
+    }
+}
+
+2.Bubble Sort
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {1, 45,32,78,65,23};
+ 
+        for (int i = 0; i < arr.length - 1; i++) {
+            int swap=0;
+            for (int j = 0; j < arr.length-1-i; j++) {
+                if (arr[j] >arr[j+1]) { //reverse order arr[j]<arr[j+1]
+                    int temp = arr[j];
+                    arr[j] = arr[j+1];
+                    arr[j+1] = temp;
+                    swap=1;
+                }
+                System.out.println(Arrays.toString(arr));
+            }
+ 
+            if(swap==0) break;
+        }
+ 
+        System.out.println(Arrays.toString(arr));
+    }
+}
+
+
+3.Merge Sort
+
+import java.util.*;
+
+class Main {
+    static void mergeSort(int[] arr){
+        if(arr.length==1) return;
+        int mid=(0+(arr.length))/2;
+        int[] left=Arrays.copyOfRange(arr, 0, mid);
+        int[] right=Arrays.copyOfRange(arr, mid, arr.length);
+        mergeSort(left);
+        mergeSort(right);
+        int i=0,j=0,k=0;
+        while(i<left.length && j<right.length){
+            if(left[i]<right[j]){  //reverse order left[i]>right[j]
+                arr[k]=left[i];
+                i++;
+ 
+            }
+            else{
+                arr[k]=right[j];
+                j++;
+            }
+            k++;
+        }
+        while(i<left.length){
+            arr[k]=left[i];
+            i++;
+            k++;
+        }
+        while(j<right.length){
+            arr[k]=right[j];
+            j++;
+            k++;
+        }
+        return ;
+ 
+    }
+    public static void main(String[] args) {
+ 
+        int[] arr={9,4,5,3,0,2};
+ 
+        mergeSort(arr);
+        System.out.println(Arrays.toString(arr));
+    }
+}
+4.Quick Sort
+
+public class Main {
+
+    public static void quickSort(int[] arr, int low, int high) {
+        if (low < high) {
+ 
+            int pivotIndex = partition(arr, low, high);
+
+ 
+            quickSort(arr, low, pivotIndex - 1);
+            quickSort(arr, pivotIndex + 1, high);
+        }
+    }
+
+    private static int partition(int[] arr, int low, int high) {
+        int pivot = arr[high];
+        int i = low - 1;
+
+        for (int j = low; j < high; j++) {
+            if (arr[j] < pivot) {  // reverse order arr[j]>pivot
+                i++;
+ 
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+        }
+
+        int temp = arr[i + 1];
+        arr[i + 1] = arr[high];
+        arr[high] = temp;
+
+        return i + 1;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {8, 3, 1, 7, 0, 10, 2};
+        quickSort(arr, 0, arr.length - 1);
+
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+    }
+}
