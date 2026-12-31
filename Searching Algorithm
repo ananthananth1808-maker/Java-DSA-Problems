@@ -1,0 +1,63 @@
+Searching Algorithm
+
+1.Linear Search
+
+import java.util.*;
+public class Main
+{
+    //LINEAR SEARCH
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		int n=sc.nextInt();
+		int[] arr=new int[n];
+		for(int i=0;i<=n-1;i++)
+		{
+		    arr[i]=sc.nextInt();
+		}
+		int searchElement=sc.nextInt();
+		for(int i=0;i<=n-1;i++)
+		{
+		    if(arr[i]==searchElement)
+		    {
+		        System.out.println(searchElement + " is found at index "+i);
+		        return;
+		    }
+		}
+		System.out.println("NOT FOUND");
+	}
+}
+
+2.Binary Search
+
+import java.util.*;
+class Main {
+    //Recursive approach
+    static int search(int[] arr,int t,int start,int end){
+        if(start>end) return -1;
+         int mid=start+(end-start)/2;
+            if(arr[mid]==t) return mid;
+            else if(t>arr[mid]) return search(arr,t,mid+1,end);
+            else return search(arr,t,start,mid-1);
+    }
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+        int n=s.nextInt();
+        int[] arr=new int[n];
+        for(int i=0;i<n;i++) arr[i]=s.nextInt();
+        int t=s.nextInt();
+        int start=0,end=n-1;
+        System.out.println(search(arr,t,start,end));
+        //Iterative approach
+        while(start<=end){
+            int mid=start+(end-start)/2;
+            if(arr[mid]==t){
+                 System.out.println(t+" is found at "+mid);
+                return;
+            }
+            else if(t>arr[mid]) start=mid+1;
+            else end=mid-1;
+        }
+        
+    }
+    
+}
